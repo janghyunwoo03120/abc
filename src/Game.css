@@ -1,0 +1,103 @@
+/* Game.css */
+
+/* 기본 게임 스타일 */
+#phaser-root {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #000000;
+  user-select: none;
+}
+
+/* 스킬 UI 관련 스타일 */
+.skill-cooldown {
+  opacity: 0.4 !important;
+  filter: grayscale(0.8) !important;
+  pointer-events: none;
+}
+
+.skill-active {
+  opacity: 1 !important;
+  filter: none !important;
+  transition: all 0.2s ease;
+}
+
+.skill-ready {
+  opacity: 1 !important;
+  filter: none !important;
+  transition: all 0.2s ease;
+}
+
+/* 쿨타임 오버레이 효과 */
+.skill-overlay {
+  position: relative;
+}
+
+.skill-overlay::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.7) 100%);
+  border-radius: 8px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.skill-cooldown::after {
+  opacity: 1;
+}
+
+/* 버튼 호버 효과 */
+.skill-button:hover {
+  transform: scale(1.05);
+  transition: transform 0.1s ease;
+}
+
+.skill-button:active {
+  transform: scale(0.95);
+  transition: transform 0.1s ease;
+}
+
+/* 쿨타임 진행 표시 */
+.cooldown-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ff4444, #ffaa44, #44ff44);
+  border-radius: 0 0 8px 8px;
+  transition: width 0.1s linear;
+}
+
+/* 텔레포트 타겟팅 모드 관련 */
+.teleport-targeting {
+  cursor: crosshair !important;
+}
+
+.teleport-targeting * {
+  cursor: crosshair !important;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .skill-button {
+    font-size: 18px !important;
+  }
+  
+  .skill-label {
+    font-size: 10px !important;
+  }
+}
+
+@media (max-height: 600px) {
+  .skill-ui {
+    bottom: 40px !important;
+  }
+}
+
+
